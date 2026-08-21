@@ -8,6 +8,7 @@ import { EASE_OUT } from "@/lib/motion";
 export const Route = createFileRoute("/writing/")({
   component: WritingIndex,
   head: () => ({
+    links: [{ href: `${site.url}/writing`, rel: "canonical" }],
     meta: [
       { title: `Writing · ${site.name}` },
       {

@@ -18,12 +18,15 @@ export const Route = createFileRoute("/writing/$slug")({
       return {};
     }
     return {
+      links: [{ href: `${site.url}/writing/${post.slug}`, rel: "canonical" }],
       meta: [
         { title: `${post.title} · ${site.name}` },
         { content: post.dek, name: "description" },
         { content: post.title, property: "og:title" },
         { content: post.dek, property: "og:description" },
         { content: "article", property: "og:type" },
+        { content: post.date, property: "article:published_time" },
+        { content: site.name, property: "article:author" },
       ],
     };
   },

@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
+    links: [{ href: site.url, rel: "canonical" }],
     meta: [
       { title: `${site.name} · ${site.role}` },
       { content: site.description, name: "description" },

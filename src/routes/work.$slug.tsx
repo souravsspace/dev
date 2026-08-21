@@ -21,6 +21,7 @@ export const Route = createFileRoute("/work/$slug")({
       return {};
     }
     return {
+      links: [{ href: `${site.url}/work/${project.slug}`, rel: "canonical" }],
       meta: [
         { title: `${project.name} · ${site.name}` },
         { content: project.summary, name: "description" },
