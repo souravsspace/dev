@@ -35,16 +35,17 @@ export function AboutPanel() {
             className="mt-3 text-balance text-foreground text-title"
             id="who-heading"
           >
-            Full-stack product engineer
+            I ship the whole thing
           </h2>
           <p className="mt-5 max-w-[46ch] text-[1.0625rem] text-muted-foreground leading-relaxed">
-            I work alone, from the first sketch to the thing people pay for.
-            That means the interface, the backend, the infrastructure it runs
-            on, and the decisions in between.
+            No handoff. I draw the screens, write the API, provision the
+            infrastructure it runs on and answer the support email. The things
+            that usually fall through the gaps between people do not fall,
+            because there are no gaps.
           </p>
           <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-foreground leading-relaxed">
-            Four products so far. One was acquired, one is in acquisition, one
-            is live, and one is being built now.
+            It also means being wrong in public and fixing it myself. Four times
+            so far. That is where most of what I actually know came from.
           </p>
         </motion.div>
 
