@@ -47,7 +47,7 @@ function GradientCode({ code }: { code: string }) {
 
 function PillButton({ label, icon, href, onClick }: ErrorAction) {
   const cls =
-    "h-10 rounded-full px-6 text-sm font-semibold rounded transition-opacity hover:opacity-90 mt-4 shadow-[inset_0_2px_4px_0_rgba(255,255,255,0.7),inset_0_-2px_4px_0_rgba(0,0,0,0.2)] sm:w-auto dark:shadow-[inset_0_-2px_4px_0_rgba(0,0,0,0.2),inset_0_2px_4px_0_rgba(255,255,255,0.5)]";
+    "h-10 rounded-full px-6 text-sm font-semibold transition-opacity hover:opacity-90 mt-4 shadow-[inset_0_2px_4px_0_rgba(255,255,255,0.7),inset_0_-2px_4px_0_rgba(0,0,0,0.2)] sm:w-auto dark:shadow-[inset_0_-2px_4px_0_rgba(0,0,0,0.2),inset_0_2px_4px_0_rgba(255,255,255,0.5)]";
 
   const content = (
     <>
@@ -58,8 +58,8 @@ function PillButton({ label, icon, href, onClick }: ErrorAction) {
 
   if (href) {
     return (
-      <Button asChild className={cls}>
-        <a href={href}>{content}</a>
+      <Button className={cls} render={<a href={href} />}>
+        {content}
       </Button>
     );
   }
@@ -71,16 +71,16 @@ function PillButton({ label, icon, href, onClick }: ErrorAction) {
   );
 }
 
-export function Error({
+export function ErrorState({
   code = "404",
   title = "No, no, that's right.",
   description = "This is a 404 page. And this page exists, no matter what anyone says.",
   action = defaultErrorAction,
 }: ErrorProps) {
   return (
-    <main className="theme-injected relative flex min-h-screen items-center justify-center bg-background px-6 py-16 text-foreground">
+    <main className="relative flex min-h-screen items-center justify-center bg-background px-6 py-16 text-foreground">
       <div
-        className="mask-radia-at-center mask-radial-from-muted mask-radial-to-transparent pointer-events-none absolute inset-0 z-0 dakr:opacity-20 opacity-10"
+        className="mask-radial-at-center mask-radial-from-muted mask-radial-to-transparent pointer-events-none absolute inset-0 z-0 opacity-10 dark:opacity-20"
         style={{
           backgroundImage: `
         repeating-linear-gradient(0deg, transparent, transparent 19px, var(--primary) 19px, var(--primary) 20px, transparent 20px, transparent 39px, var(--primary) 39px, var(--primary) 40px),
@@ -120,5 +120,3 @@ export const defaultErrorAction: ErrorAction = {
   icon: <RiHome5Fill aria-hidden="true" className="ml-1.5 text-base" />,
   label: "Go Back Home",
 };
-
-export default Error;
