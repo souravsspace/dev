@@ -74,7 +74,7 @@ export function AppShell({ children, title }: AppShellProps) {
       </a>
 
       <div className="mx-auto w-full max-w-[1180px] px-0 pt-0 pb-0 sm:px-5 sm:pt-4 sm:pb-8 lg:px-7 lg:pt-5 lg:pb-10">
-        <div className="min-h-svh bg-window shadow-window sm:min-h-[calc(100svh-6rem)] sm:rounded-window">
+        <div className="flex min-h-svh flex-col bg-window shadow-window sm:min-h-[calc(100svh-6rem)] sm:rounded-window">
           {/* Chrome sticks to the viewport as the page scrolls past it. On
               desktop it clears the menubar; below that there is none. */}
           <div className="sticky top-0 z-40 overflow-hidden sm:rounded-t-window">
@@ -94,7 +94,7 @@ export function AppShell({ children, title }: AppShellProps) {
             />
           </div>
 
-          <div className="relative flex items-start">
+          <div className="relative flex flex-1 items-start">
             {isDesktop ? (
               <AnimatePresence initial={false}>
                 {sidebarOpen ? (
