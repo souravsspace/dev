@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 
 import { DesktopBackdrop } from "@/components/shell/desktop-backdrop";
-import { Menubar } from "@/components/shell/menubar";
 import { TrafficLights } from "@/components/shell/traffic-lights";
 import { WindowSidebar } from "@/components/shell/window-sidebar";
 import { WindowStatusbar } from "@/components/shell/window-statusbar";
@@ -34,10 +33,17 @@ export interface AppShellProps {
  */
 export function AppShell({ children, title }: AppShellProps) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  // Closed on load at every width. The hero is the thing worth landing on, and
+  // the toolbar toggle makes the sidebar one click away.
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Open by default on desktop, closed on mobile where it is an overlay.
-  useEffect(() => setSidebarOpen(isDesktop), [isDesktop]);
+  // Dropping below the desktop breakpoint closes it, so a resize never leaves
+  // an overlay sheet pinned open over the content.
+  useEffect(() => {
+    if (!isDesktop) {
+      setSidebarOpen(false);
+    }
+  }, [isDesktop]);
 
   const toggleSidebar = useCallback(() => setSidebarOpen((open) => !open), []);
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
@@ -67,13 +73,11 @@ export function AppShell({ children, title }: AppShellProps) {
         Skip to content
       </a>
 
-      <Menubar />
-
-      <div className="mx-auto w-full max-w-[1400px] px-0 pb-0 sm:px-4 sm:pb-6 lg:px-6">
-        <div className="min-h-svh bg-window shadow-window sm:min-h-[calc(100svh-3.5rem)] sm:rounded-window">
+      <div className="mx-auto w-full max-w-[1180px] px-0 pt-0 pb-0 sm:px-5 sm:pt-4 sm:pb-8 lg:px-7 lg:pt-5 lg:pb-10">
+        <div className="min-h-svh bg-window shadow-window sm:min-h-[calc(100svh-6rem)] sm:rounded-window">
           {/* Chrome sticks to the viewport as the page scrolls past it. On
               desktop it clears the menubar; below that there is none. */}
-          <div className="sticky top-0 z-40 overflow-hidden sm:rounded-t-window lg:top-7">
+          <div className="sticky top-0 z-40 overflow-hidden sm:rounded-t-window">
             <div className="flex h-10 items-center gap-3 border-hairline border-b bg-chrome/80 px-4 backdrop-blur-xl">
               <TrafficLights />
               <p className="min-w-0 flex-1 truncate text-center font-semibold text-[0.8125rem] text-foreground">
@@ -96,12 +100,12 @@ export function AppShell({ children, title }: AppShellProps) {
                 {sidebarOpen ? (
                   <motion.div
                     animate={{ opacity: 1, width: 240 }}
-                    className="sticky top-[7.5rem] shrink-0 self-start overflow-hidden"
+                    className="sticky top-[5.5rem] shrink-0 self-start overflow-hidden"
                     exit={{ opacity: 0, width: 0 }}
                     initial={{ opacity: 0, width: 0 }}
                     transition={SPRING_LAYOUT}
                   >
-                    <WindowSidebar className="h-[calc(100svh-7.5rem)]" />
+                    <WindowSidebar className="h-[calc(100svh-5.5rem)]" />
                   </motion.div>
                 ) : null}
               </AnimatePresence>
