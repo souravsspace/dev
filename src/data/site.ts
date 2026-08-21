@@ -6,7 +6,7 @@
 export const site = {
   availability: "Open to new work",
   description:
-    "Full-stack product engineer in Dhaka. Four products shipped solo, one acquired.",
+    "Full-stack product engineer in Dhaka, Bangladesh. Four products built and shipped solo: one acquired, one in acquisition, one live, one in progress.",
   email: "sana@souravsspace.dev",
   location: "Dhaka, Bangladesh",
   name: "Sourav Ukil",
@@ -35,8 +35,8 @@ export const socials: SocialLink[] = [
     label: "LinkedIn",
   },
   {
-    handle: "souravsspace.dev",
-    href: "https://github.com/souravsspace/souravsspace.dev",
+    handle: "souravsspace/dev",
+    href: "https://github.com/souravsspace/dev",
     label: "Source",
   },
 ];
