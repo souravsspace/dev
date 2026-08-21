@@ -11,13 +11,17 @@ revenue. There is no app behind it to serve.
 ## Product Purpose
 
 souravsspace.dev is the portfolio of Sourav Ukil, a full-stack product engineer
-in Dhaka, Bangladesh. Four products shipped solo: one acquired, two live, one in
-progress. The site exists to convert a skim into a conversation.
+in Dhaka, Bangladesh. Four products shipped solo: one acquired, one in
+acquisition, one live, one in progress. The site exists to convert a skim into
+a conversation.
 
 The framing device is a native macOS application. The whole site lives inside a
-window on a desktop: menubar, titlebar, Finder sidebar, toolbar, status bar. The
-device is not a gag. It is the claim, made visually, that this person builds
-things that feel like software rather than like web pages.
+window on a desktop: titlebar, toolbar, Finder sidebar, status bar. The device
+is not a gag. It is the claim, made visually, that this person builds things
+that feel like software rather than like web pages.
+
+There is no menubar above the window. It duplicated the sidebar's navigation
+and put a clock on screen that nobody came for.
 
 ## Users
 
@@ -62,27 +66,36 @@ Things this must not resemble:
 
 ## Strategic Principles
 
-1. **The window must behave.** If back/forward, the sidebar, the theme switch or
-   the clock are fake, the whole conceit collapses. Every control that looks
-   real is real. Controls that cannot be real (the traffic lights) are marked
-   decorative and are hidden from assistive tech rather than faked.
+1. **The window must behave.** If back/forward or the sidebar are fake, the
+   whole conceit collapses. Every control that looks real is real. Controls
+   that cannot be real (the traffic lights) are marked decorative and hidden
+   from assistive tech rather than faked. This is also why the contact composer
+   has no formatting toolbar and no send button that pretends to send.
 
 2. **Native scroll, always.** The macOS look must never cost scroll behaviour.
    Chrome sticks; the page itself scrolls. No inner scroll container for the
-   main content.
+   main content, and nothing in the window may carry an `overflow` value other
+   than `visible`, because that turns it into a scrollport and silently kills
+   every `sticky` descendant.
 
 3. **Vary the rhythm.** Project tiles are deliberately different sizes. The
-   stack is a spec sheet, not cards. Writing is a row, not a card. Repetition
-   reads as template.
+   stack is a spec sheet, not cards. The one essay gets the full width rather
+   than sitting in a list of one. Repetition reads as template.
 
 4. **Motion carries meaning or it is cut.** The headline stagger establishes
    reading order. The marker draw emphasises the one fact that matters. Tile
    glyphs animate on hover to signal what the product does. Nothing animates
    for texture alone, and everything respects `prefers-reduced-motion`.
 
-5. **Light first.** The scene is a bright office monitor at 11am. Dark mode
-   exists because a Mac app respects the system appearance, not because dark is
-   the default aesthetic for engineers.
+5. **Light only.** The scene is a bright office monitor at 11am, and the site
+   commits to it. There is no dark mode and no appearance toggle: a control
+   offering one option is a fake control, and the whole premise here is that
+   the controls are real.
+
+6. **Colour has to mean something.** The palette is monochrome. Green marks
+   something running, and the marker ring under "sold" is the single warm mark
+   on the page, kept only because a black ring around black type disappears.
+   Nothing else is allowed to be coloured for decoration.
 
 ## Content Constraints
 
