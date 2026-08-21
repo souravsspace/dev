@@ -1,5 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -35,7 +41,10 @@ const APPLE_SIZE = 180;
 
 const source = readFileSync("public/me.svg", "utf8");
 const body = source
-  .slice(source.indexOf(">", source.indexOf("<svg")) + 1, source.lastIndexOf("</svg>"))
+  .slice(
+    source.indexOf(">", source.indexOf("<svg")) + 1,
+    source.lastIndexOf("</svg>")
+  )
   .replace(/<title>[\s\S]*?<\/title>/, "")
   .trim();
 
@@ -69,7 +78,9 @@ try {
 }
 
 if (!qlmanage) {
-  process.stdout.write("wrote public/favicon.svg (qlmanage missing, rasters unchanged)\n");
+  process.stdout.write(
+    "wrote public/favicon.svg (qlmanage missing, rasters unchanged)\n"
+  );
   process.exit(0);
 }
 
@@ -79,7 +90,9 @@ const work = mkdtempSync(join(tmpdir(), "favicon-"));
 const render = (path, size) => {
   const out = join(work, `out-${size}`);
   mkdirSync(out, { recursive: true });
-  execFileSync("qlmanage", ["-t", "-s", String(size), "-o", out, path], { stdio: "ignore" });
+  execFileSync("qlmanage", ["-t", "-s", String(size), "-o", out, path], {
+    stdio: "ignore",
+  });
   return readFileSync(join(out, `${path.split("/").pop()}.png`));
 };
 
