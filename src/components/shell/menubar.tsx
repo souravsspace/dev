@@ -15,7 +15,7 @@ export function Menubar() {
   const time = useLocalClock(site.timeZone);
 
   return (
-    <div className="sticky top-0 z-50 hidden h-7 w-full items-center justify-between bg-window/70 px-4 text-micro backdrop-blur-xl lg:flex">
+    <div className="sticky top-0 z-50 hidden h-7 w-full items-center justify-between bg-desktop/80 px-4 text-micro backdrop-blur-xl lg:flex">
       <div className="flex items-center gap-5">
         <Link
           className="flex items-center gap-2 font-semibold text-foreground"
