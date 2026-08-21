@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { type FC, useRef, useState } from "react";
+import { type FC, useCallback, useRef, useState } from "react";
 import { TbArrowBackUp } from "react-icons/tb";
 
 export interface MenuItem {
@@ -21,25 +21,26 @@ export const TreeMenu: FC<TreeMenuProps> = ({ menuData = [], onSelect }) => {
   const clickedIndexRef = useRef<number | null>(null);
 
   const currentItems =
-    path.length === 0 ? menuData : path[path.length - 1].children || [];
+    path.length === 0 ? menuData : (path.at(-1)?.children ?? []);
 
-  const handleNavigateForward = (item: MenuItem, index: number) => {
-    if (item.children?.length) {
-      clickedIndexRef.current = index;
-      setPath((prev) => [...prev, item]);
-      setActiveItemId(null); // Clear selection when navigating deeper
-    } else {
-      setActiveItemId(item.id);
-      if (onSelect) {
-        onSelect(item);
+  const handleNavigateForward = useCallback(
+    (item: MenuItem, index: number) => {
+      if (item.children?.length) {
+        clickedIndexRef.current = index;
+        setPath((prev) => [...prev, item]);
+        setActiveItemId(null); // Clear selection when navigating deeper
+      } else {
+        setActiveItemId(item.id);
+        onSelect?.(item);
       }
-    }
-  };
+    },
+    [onSelect]
+  );
 
-  const handleNavigateBack = (index: number) => {
+  const handleNavigateBack = useCallback((index: number) => {
     clickedIndexRef.current = null;
     setPath((prev) => prev.slice(0, index));
-  };
+  }, []);
 
   const containerVariants: Variants = {
     animate: { opacity: 1, transition: { staggerChildren: 0.05 } },
@@ -80,24 +81,12 @@ export const TreeMenu: FC<TreeMenuProps> = ({ menuData = [], onSelect }) => {
         <div className="mb-8 flex flex-col items-start space-y-1">
           <AnimatePresence mode="popLayout">
             {path.map((item, idx) => (
-              <motion.button
-                animate={{ opacity: 1, x: 0 }}
-                className="flex items-center gap-2 rounded-lg px-2 py-1 font-semibold text-neutral-400 text-xl transition-colors hover:bg-neutral-100 sm:text-2xl dark:text-neutral-500 dark:hover:bg-neutral-800"
-                exit={{ opacity: 0, transition: { duration: 0.4 }, x: -5 }}
-                initial={{ opacity: 0, x: -10 }}
+              <BreadcrumbButton
+                index={idx}
+                item={item}
                 key={`path-${item.id}`}
-                layout="position"
-                onClick={() => handleNavigateBack(idx)}
-                style={{ marginLeft: `${idx * 12}px` }}
-              >
-                <TbArrowBackUp size={20} />
-                <motion.span
-                  className="inline-block max-w-50 truncate sm:max-w-xs"
-                  layoutId={`name-${item.id}`}
-                >
-                  {item.label}
-                </motion.span>
-              </motion.button>
+                onNavigateBack={handleNavigateBack}
+              />
             ))}
           </AnimatePresence>
         </div>
@@ -110,40 +99,20 @@ export const TreeMenu: FC<TreeMenuProps> = ({ menuData = [], onSelect }) => {
               className="flex w-full flex-col items-start space-y-1"
               exit="exit"
               initial="initial"
-              key={path.length === 0 ? "root" : path[path.length - 1].id}
+              key={path.at(-1)?.id ?? "root"}
               style={{ paddingLeft: `${path.length * 16}px` }}
               variants={containerVariants}
             >
-              {currentItems.map((item, index) => {
-                const hasChildren = !!item.children?.length;
-
-                return (
-                  <motion.li
-                    className="w-full"
-                    custom={index}
-                    key={item.id}
-                    variants={itemVariants}
-                  >
-                    <button
-                      className={`group w-full rounded-xl px-4 py-3 text-left font-semibold text-xl transition-all duration-200 sm:text-2xl ${
-                        hasChildren
-                          ? "text-neutral-900 hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:hover:text-neutral-300"
-                          : activeItemId === item.id
-                            ? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                            : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800/50 dark:hover:text-neutral-200"
-                      }`}
-                      onClick={() => handleNavigateForward(item, index)}
-                    >
-                      <motion.span
-                        className="inline-block"
-                        layoutId={hasChildren ? `name-${item.id}` : undefined}
-                      >
-                        {item.label}
-                      </motion.span>
-                    </button>
-                  </motion.li>
-                );
-              })}
+              {currentItems.map((item, index) => (
+                <MenuRow
+                  index={index}
+                  isActive={activeItemId === item.id}
+                  item={item}
+                  key={item.id}
+                  onNavigateForward={handleNavigateForward}
+                  variants={itemVariants}
+                />
+              ))}
             </motion.ul>
           </AnimatePresence>
         </div>
@@ -152,4 +121,91 @@ export const TreeMenu: FC<TreeMenuProps> = ({ menuData = [], onSelect }) => {
   );
 };
 
-export default TreeMenu;
+interface BreadcrumbButtonProps {
+  index: number;
+  item: MenuItem;
+  onNavigateBack: (index: number) => void;
+}
+
+function BreadcrumbButton({
+  index,
+  item,
+  onNavigateBack,
+}: BreadcrumbButtonProps) {
+  const handleClick = useCallback(
+    () => onNavigateBack(index),
+    [index, onNavigateBack]
+  );
+
+  return (
+    <motion.button
+      animate={{ opacity: 1, x: 0 }}
+      className="flex items-center gap-2 rounded-lg px-2 py-1 font-semibold text-neutral-400 text-xl transition-colors hover:bg-neutral-100 sm:text-2xl dark:text-neutral-500 dark:hover:bg-neutral-800"
+      exit={{ opacity: 0, transition: { duration: 0.4 }, x: -5 }}
+      initial={{ opacity: 0, x: -10 }}
+      layout="position"
+      onClick={handleClick}
+      style={{ marginLeft: `${index * 12}px` }}
+      type="button"
+    >
+      <TbArrowBackUp size={20} />
+      <motion.span
+        className="inline-block max-w-50 truncate sm:max-w-xs"
+        layoutId={`name-${item.id}`}
+      >
+        {item.label}
+      </motion.span>
+    </motion.button>
+  );
+}
+
+interface MenuRowProps {
+  index: number;
+  isActive: boolean;
+  item: MenuItem;
+  onNavigateForward: (item: MenuItem, index: number) => void;
+  variants: Variants;
+}
+
+function MenuRow({
+  index,
+  isActive,
+  item,
+  onNavigateForward,
+  variants,
+}: MenuRowProps) {
+  const hasChildren = Boolean(item.children?.length);
+  const handleClick = useCallback(
+    () => onNavigateForward(item, index),
+    [index, item, onNavigateForward]
+  );
+
+  let tone =
+    "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800/50 dark:hover:text-neutral-200";
+  if (hasChildren) {
+    tone =
+      "text-neutral-900 hover:bg-neutral-100 hover:text-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:hover:text-neutral-300";
+  } else if (isActive) {
+    tone =
+      "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100";
+  }
+
+  return (
+    <motion.li className="w-full" custom={index} variants={variants}>
+      <button
+        aria-current={isActive ? "true" : undefined}
+        aria-expanded={hasChildren ? false : undefined}
+        className={`group w-full rounded-xl px-4 py-3 text-left font-semibold text-xl transition-all duration-200 sm:text-2xl ${tone}`}
+        onClick={handleClick}
+        type="button"
+      >
+        <motion.span
+          className="inline-block"
+          layoutId={hasChildren ? `name-${item.id}` : undefined}
+        >
+          {item.label}
+        </motion.span>
+      </button>
+    </motion.li>
+  );
+}
