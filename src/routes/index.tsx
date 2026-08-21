@@ -1,19 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/")({ component: App });
+import { AboutPanel } from "@/components/portfolio/about-panel";
+import { ContactSection } from "@/components/portfolio/contact-section";
+import { Hero } from "@/components/portfolio/hero";
+import { WorkSection } from "@/components/portfolio/work-section";
+import { WritingSection } from "@/components/portfolio/writing-section";
+import { site } from "@/data/site";
 
-function App() {
+export const Route = createFileRoute("/")({
+  component: Home,
+  head: () => ({
+    meta: [
+      { title: `${site.name} · ${site.role}` },
+      { content: site.description, name: "description" },
+      { content: `${site.name} · ${site.role}`, property: "og:title" },
+      { content: site.description, property: "og:description" },
+    ],
+  }),
+});
+
+function Home() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex min-w-0 max-w-md flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-      </div>
-    </div>
+    <>
+      <Hero />
+      <AboutPanel />
+      <WorkSection />
+      <WritingSection />
+      <ContactSection />
+    </>
   );
 }
