@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ href: site.url, rel: "canonical" }],
     meta: [
-      { title: `${site.name} · ${site.role}` },
+      { title: site.shortName },
       { content: site.description, name: "description" },
       { content: `${site.name} · ${site.role}`, property: "og:title" },
       { content: site.description, property: "og:description" },

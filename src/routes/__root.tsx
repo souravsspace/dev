@@ -92,11 +92,11 @@ export const Route = createRootRoute({
       { content: "index, follow, max-image-preview:large", name: "robots" },
       { content: site.url, property: "og:url" },
       { content: "website", property: "og:type" },
-      { content: `${site.name} · ${site.role}`, property: "og:site_name" },
+      { content: site.shortName, property: "og:site_name" },
       { content: "en_GB", property: "og:locale" },
       { content: "summary_large_image", name: "twitter:card" },
       { content: "@sorvsys", name: "twitter:creator" },
-      { title: `${site.name} · ${site.role}` },
+      { title: site.shortName },
       { content: site.description, name: "description" },
     ],
     scripts: [

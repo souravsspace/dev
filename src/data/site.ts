@@ -11,6 +11,8 @@ export const site = {
   location: "Dhaka, Bangladesh",
   name: "Sourav Ukil",
   role: "Full-stack product engineer",
+  /** Lowercase, for document titles and the browser tab. */
+  shortName: "sourav",
   /** IANA zone, used for the menubar clock. */
   timeZone: "Asia/Dhaka",
   url: "https://souravsspace.dev",
