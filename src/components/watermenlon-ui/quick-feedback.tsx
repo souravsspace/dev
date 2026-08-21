@@ -8,7 +8,7 @@ import {
   motion,
   type Transition,
 } from "motion/react";
-import { type FC, useState } from "react";
+import { type FC, useCallback, useState } from "react";
 import type { IconType } from "react-icons";
 import { FaThumbsDown, FaThumbsUp } from "react-icons/fa6";
 import useMeasure from "react-use-measure";
@@ -39,15 +39,18 @@ export const QuickFeedback: FC<QuickFeedbackProps> = ({
 }) => {
   const [status, setStatus] = useState<FeedbackStatus>(defaultStatus);
 
-  const handleFeedback = (value: "up" | "down") => {
-    setStatus(value);
-    onFeedback?.(value);
-  };
+  const handleFeedback = useCallback(
+    (value: "up" | "down") => {
+      setStatus(value);
+      onFeedback?.(value);
+    },
+    [onFeedback]
+  );
 
-  const handleUndo = () => {
+  const handleUndo = useCallback(() => {
     setStatus("idle");
     onUndo?.();
-  };
+  }, [onUndo]);
 
   return (
     <div className="relative flex w-full items-center justify-center gap-4 bg-transparent px-4 transition-colors duration-500">
@@ -58,7 +61,7 @@ export const QuickFeedback: FC<QuickFeedbackProps> = ({
               {(status === "idle" || status === "up") && (
                 <QuickFeedbackButton
                   feedbackText={feedbackText}
-                  handleFeedback={() => handleFeedback("up")}
+                  handleFeedback={handleFeedback}
                   handleUndo={handleUndo}
                   Icon={FaThumbsUp}
                   key="up-btn"
@@ -69,7 +72,7 @@ export const QuickFeedback: FC<QuickFeedbackProps> = ({
               {(status === "idle" || status === "down") && (
                 <QuickFeedbackButton
                   feedbackText="Sorry about that"
-                  handleFeedback={() => handleFeedback("down")}
+                  handleFeedback={handleFeedback}
                   handleUndo={handleUndo}
                   Icon={FaThumbsDown}
                   key="down-btn"
@@ -87,7 +90,7 @@ export const QuickFeedback: FC<QuickFeedbackProps> = ({
 
 interface QuickFeedbackButtonProps {
   feedbackText: string;
-  handleFeedback: () => void;
+  handleFeedback: (value: "up" | "down") => void;
   handleUndo: () => void;
   Icon: IconType;
   name: "up" | "down";
@@ -104,6 +107,19 @@ export const QuickFeedbackButton: FC<QuickFeedbackButtonProps> = ({
 }) => {
   const [ref, bounds] = useMeasure({ offsetSize: true });
   const isActive = name === status;
+
+  const handleVote = useCallback(
+    () => handleFeedback(name),
+    [handleFeedback, name]
+  );
+
+  const handleUndoClick = useCallback(
+    (e: React.MouseEvent) => {
+      e.stopPropagation();
+      handleUndo();
+    },
+    [handleUndo]
+  );
 
   return (
     <motion.div
@@ -128,7 +144,7 @@ export const QuickFeedbackButton: FC<QuickFeedbackButtonProps> = ({
             isActive && "pointer-events-none"
           )}
           layout
-          onClick={handleFeedback}
+          onClick={handleVote}
         >
           <Icon className="size-8 text-[#020200de] dark:text-neutral-100" />
         </motion.button>
@@ -147,10 +163,8 @@ export const QuickFeedbackButton: FC<QuickFeedbackButtonProps> = ({
 
               <button
                 className="flex shrink-0 items-center gap-1 rounded-full bg-[#E0DCD4] px-3 py-2 font-bold text-[#020200] text-xs transition hover:bg-[#d6d2ca] active:scale-95 sm:text-base dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleUndo();
-                }}
+                onClick={handleUndoClick}
+                type="button"
               >
                 <Undo2 className="sm:h-5 sm:w-5" size={16} strokeWidth={2.5} />
                 Undo
