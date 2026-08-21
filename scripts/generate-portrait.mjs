@@ -21,13 +21,14 @@ const luminance = (hex) => {
   return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255;
 };
 
-// Darkness becomes a mix of --foreground into --window, so the portrait
-// re-tones itself in dark mode instead of staying a white square.
+// Darkness becomes a mix of --portrait-ink into --portrait-plate. Those two
+// are theme-independent on purpose: mapping onto --foreground/--window flipped
+// the ramp in dark mode and rendered the hair white.
 const toToken = (hex) => {
   const ink = Math.round((1 - luminance(hex)) * 100);
   return ink <= 1
-    ? "var(--window)"
-    : `color-mix(in oklch, var(--foreground) ${ink}%, var(--window))`;
+    ? "var(--portrait-plate)"
+    : `color-mix(in oklch, var(--portrait-ink) ${ink}%, var(--portrait-plate))`;
 };
 
 const entries = paths
@@ -40,10 +41,11 @@ writeFileSync(
  * Generated from public/me.svg.
  *
  * The source is a flat grayscale portrait on a white plate. Each path's
- * original grey is converted to a mix of --foreground into --window, so the
- * artwork re-tones itself for dark mode rather than sitting there as a white
- * rectangle. The background plate itself is dropped; the portrait draws
- * straight onto the window surface.
+ * original grey becomes a mix of --portrait-ink into --portrait-plate.
+ *
+ * Those two tokens are deliberately theme-independent. Mapping them onto
+ * --foreground/--window instead inverts the whole ramp in dark mode, which
+ * turns the hair and beard white; the plate dims in dark mode instead.
  *
  * Regenerate rather than hand-edit if the source vector changes.
  */

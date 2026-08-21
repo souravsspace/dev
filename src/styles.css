@@ -16,6 +16,12 @@
   --tile-ink: oklch(0.95 0.006 80);
   --hairline: oklch(0.87 0.006 75);
 
+  /* The portrait is line art: its dark strokes must stay dark in both
+     appearances. Tying it to --foreground/--window flipped the whole ramp and
+     turned the hair white in dark mode, so it gets its own pair. */
+  --portrait-ink: oklch(0.17 0.012 62);
+  --portrait-plate: oklch(0.975 0.005 82);
+
   /* Accents */
   --amber: oklch(0.83 0.16 78);
   --ember: oklch(0.55 0.17 42);
@@ -79,6 +85,11 @@
   --tile-ink: oklch(0.93 0.006 80);
   --hairline: oklch(1 0 0 / 10%);
 
+  /* Ink holds; the plate is dimmed so it does not glare against the dark
+     window. The portrait stays the right way up. */
+  --portrait-ink: oklch(0.17 0.012 62);
+  --portrait-plate: oklch(0.86 0.008 80);
+
   --amber: oklch(0.79 0.13 78);
   --ember: oklch(0.65 0.14 42);
   --live: oklch(0.68 0.11 152);
@@ -134,6 +145,7 @@
   --color-amber: var(--amber);
   --color-ember: var(--ember);
   --color-live: var(--live);
+  --color-portrait-plate: var(--portrait-plate);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

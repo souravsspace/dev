@@ -83,7 +83,7 @@ function Identity() {
     <div className="flex items-center gap-2.5 px-1.5 pt-1">
       <img
         alt=""
-        className="size-9 shrink-0 rounded-full bg-window object-cover object-top ring-[0.5px] ring-hairline"
+        className="size-9 shrink-0 rounded-full bg-portrait-plate object-cover object-top ring-[0.5px] ring-hairline"
         height={36}
         src="/me.svg"
         width={36}

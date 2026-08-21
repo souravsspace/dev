@@ -14,10 +14,9 @@ const TILT_DEGREES = 7;
 /**
  * The hero portrait.
  *
- * Rendered as inline SVG rather than an <img> for two reasons: the paths can
- * be revealed in sequence on load, and each one is tinted through
- * --foreground so the portrait re-tones itself in dark mode instead of
- * sitting on a white plate.
+ * Rendered as inline SVG rather than an <img> so the paths can be revealed in
+ * sequence on load, and so the plate can dim in dark mode without the line art
+ * inverting with it.
  *
  * Tilts toward the pointer on fine-pointer devices, and nods when tapped.
  * Both are skipped entirely under prefers-reduced-motion.
@@ -65,7 +64,7 @@ export function Portrait() {
         transition={{ duration: 0.7, ease: EASE_OUT }}
       >
         {/* The plate the portrait sits on, shaped like a window preview. */}
-        <div className="overflow-hidden rounded-[28px] bg-window shadow-tile ring-[0.5px] ring-hairline">
+        <div className="overflow-hidden rounded-[28px] bg-portrait-plate shadow-tile ring-[0.5px] ring-hairline">
           <button
             aria-label="Say hello"
             className="block w-full focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
