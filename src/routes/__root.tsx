@@ -6,12 +6,65 @@ import {
   useMatches,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-
+import { NotFound } from "@/components/portfolio/not-found";
 import { AppShell } from "@/components/shell/app-shell";
-import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { ErrorState } from "@/components/ui/error";
-import { site } from "@/data/site";
+import { projects } from "@/data/projects";
+import { site, socials } from "@/data/site";
 import appCss from "../styles.css?url";
+
+/**
+ * Person and WebSite structured data.
+ *
+ * Built from the same modules the page renders, so it cannot drift from what a
+ * reader sees. sameAs carries the social profiles, which is what search
+ * engines use to tie this page to the accounts behind it.
+ */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": `${site.url}#person`,
+      "@type": "Person",
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "BD",
+        addressLocality: "Dhaka",
+      },
+      description: site.description,
+      email: `mailto:${site.email}`,
+      image: `${site.url}/me.svg`,
+      jobTitle: site.role,
+      knowsAbout: [
+        "TypeScript",
+        "Go",
+        "React",
+        "React Native",
+        "Node.js",
+        "Cloudflare Workers",
+        "PostgreSQL",
+      ],
+      name: site.name,
+      sameAs: socials
+        .filter((social) => social.label !== "Source")
+        .map((social) => social.href),
+      url: site.url,
+      worksFor: projects.map((project) => ({
+        "@type": "Organization",
+        name: project.name,
+      })),
+    },
+    {
+      "@id": `${site.url}#website`,
+      "@type": "WebSite",
+      description: site.description,
+      inLanguage: "en",
+      name: `${site.name} · ${site.role}`,
+      publisher: { "@id": `${site.url}#person` },
+      url: site.url,
+    },
+  ],
+};
 
 export const Route = createRootRoute({
   errorComponent: () => (
@@ -24,38 +77,36 @@ export const Route = createRootRoute({
   head: () => ({
     links: [
       { href: appCss, rel: "stylesheet" },
-      { href: "/favicon.ico", rel: "icon" },
+      // The portrait doubles as the mark. SVG first for browsers that take it,
+      // .ico behind for the ones that do not.
+      { href: "/me.svg", rel: "icon", type: "image/svg+xml" },
+      { href: "/favicon.ico", rel: "icon", sizes: "any" },
+      { href: "/me.svg", rel: "apple-touch-icon" },
       { href: "/manifest.json", rel: "manifest" },
     ],
     meta: [
       { charSet: "utf-8" },
       { content: "width=device-width, initial-scale=1", name: "viewport" },
       { content: site.name, name: "author" },
-      {
-        content: "#eae6e0",
-        media: "(prefers-color-scheme: light)",
-        name: "theme-color",
-      },
-      {
-        content: "#1a1715",
-        media: "(prefers-color-scheme: dark)",
-        name: "theme-color",
-      },
+      { content: "#e6e1da", name: "theme-color" },
+      { content: "index, follow, max-image-preview:large", name: "robots" },
       { content: site.url, property: "og:url" },
       { content: "website", property: "og:type" },
+      { content: `${site.name} · ${site.role}`, property: "og:site_name" },
+      { content: "en_GB", property: "og:locale" },
       { content: "summary_large_image", name: "twitter:card" },
       { content: "@sorvsys", name: "twitter:creator" },
       { title: `${site.name} · ${site.role}` },
       { content: site.description, name: "description" },
     ],
+    scripts: [
+      {
+        children: JSON.stringify(structuredData),
+        type: "application/ld+json",
+      },
+    ],
   }),
-  notFoundComponent: () => (
-    <ErrorState
-      code="404"
-      description="That page is not here. The work, the writing and the contact details all are."
-      title="Nothing at this address."
-    />
-  ),
+  notFoundComponent: NotFound,
   shellComponent: RootDocument,
 });
 
@@ -82,17 +133,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        {/* Applies the stored appearance before first paint, so a dark-mode
-            visitor never sees a light flash. */}
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: this must run
-            before hydration, and the content is a module constant with no
-            user input in it. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <ThemeProvider>
-          <Shell>{children}</Shell>
-        </ThemeProvider>
+        <Shell>{children}</Shell>
         <TanStackDevtools
           config={{ position: "bottom-right" }}
           plugins={[
