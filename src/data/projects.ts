@@ -7,7 +7,7 @@
  * them never means touching JSX.
  */
 
-export type ProjectStatus = "acquired" | "live" | "building";
+export type ProjectStatus = "acquired" | "acquiring" | "live" | "building";
 
 /** Which animated glyph the tile renders. Keys into components/art/glyph.tsx. */
 export type GlyphName = "unsent" | "barakah" | "sonex" | "sana";
@@ -35,6 +35,7 @@ export interface Project {
 
 export const statusLabel: Record<ProjectStatus, string> = {
   acquired: "Acquired",
+  acquiring: "In acquisition",
   building: "Building",
   live: "Live",
 };
@@ -117,8 +118,8 @@ export const projects: Project[] = [
     slug: "trysonex",
     span: "half",
     stack: ["TypeScript", "Go", "Cloudflare Workers", "libSQL"],
-    status: "live",
-    statusNote: "Live",
+    status: "acquiring",
+    statusNote: "In acquisition",
     story: [
       {
         body: "Analytics products start with a feature list and then work out how much data they need to support it, which is how you end up following people around the internet. Starting from the other end changes the product: decide what you will never collect, then find out what is still answerable.",
@@ -133,7 +134,7 @@ export const projects: Project[] = [
         heading: "The interesting part",
       },
       {
-        body: "Live. Small, profitable, and cheap to run because there is very little to store.",
+        body: "Live, and currently in acquisition. Small, profitable, and cheap to run because there is very little to store.",
         heading: "Outcome",
       },
     ],
@@ -144,7 +145,7 @@ export const projects: Project[] = [
   },
   {
     glyph: "sana",
-    name: "Sana",
+    name: "sana",
     role: "A nutrition tracker for food and macro logging",
     slug: "sana",
     span: "full",
