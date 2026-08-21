@@ -1,13 +1,17 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
+const PATH_RE = /<path\b([\s\S]*?)\/>/g;
+const FILL_RE = /fill="(#[0-9a-fA-F]{3,6})"/;
+const D_RE = /d="([\s\S]*?)"/;
+const WHITESPACE_RE = /\s+/g;
+
 const src = readFileSync("public/me.svg", "utf8");
 
 // Every path in the file, with its fill.
-const paths = [...src.matchAll(/<path\b([\s\S]*?)\/>/g)].map((m) => {
-  const attrs = m[1];
-  const fill = /fill="(#[0-9a-fA-F]{3,6})"/.exec(attrs)?.[1] ?? "#000000";
-  const d = /d="([\s\S]*?)"/.exec(attrs)?.[1] ?? "";
-  return { d: d.replace(/\s+/g, " ").trim(), fill };
+const paths = [...src.matchAll(PATH_RE)].map(([, attrs]) => {
+  const fill = FILL_RE.exec(attrs)?.[1] ?? "#000000";
+  const d = D_RE.exec(attrs)?.[1] ?? "";
+  return { d: d.replace(WHITESPACE_RE, " ").trim(), fill };
 });
 
 const luminance = (hex) => {
@@ -31,8 +35,18 @@ const toToken = (hex) => {
     : `color-mix(in oklch, var(--portrait-ink) ${ink}%, var(--portrait-plate))`;
 };
 
+// One property per line, matching the formatter, so a regenerated file is
+// already clean and `bun check` stays green without a follow-up fix pass.
 const entries = paths
-  .map((p, i) => `  { d: "${p.d}", id: "p${i}", tone: "${toToken(p.fill)}" },`)
+  .map((p, i) =>
+    [
+      "  {",
+      `    d: "${p.d}",`,
+      `    id: "p${i}",`,
+      `    tone: "${toToken(p.fill)}",`,
+      "  },",
+    ].join("\n")
+  )
   .join("\n");
 
 writeFileSync(
