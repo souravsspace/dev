@@ -9,7 +9,8 @@ import { SPRING_CONTROL } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const statusDot: Record<string, string> = {
-  acquired: "bg-amber",
+  acquired: "bg-graphite",
+  acquiring: "bg-ember",
   building: "bg-ember",
   live: "bg-live",
 };
