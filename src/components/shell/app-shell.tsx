@@ -25,6 +25,12 @@ export interface AppShellProps {
  * page itself keeps scrolling natively. That preserves momentum scrolling on
  * iOS, browser scroll restoration and TanStack's own restoration, all of
  * which an `overflow: auto` main pane would have cost.
+ *
+ * For the same reason the window must not carry `overflow: hidden`. Any
+ * overflow value other than visible makes this element a scrollport, and every
+ * `sticky` descendant then binds to a box that never scrolls, so the chrome and
+ * the sidebar silently stop sticking. The rounded corners are applied to the
+ * chrome and status bar individually instead of being clipped here.
  */
 export function AppShell({ children, title }: AppShellProps) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -64,10 +70,10 @@ export function AppShell({ children, title }: AppShellProps) {
       <Menubar />
 
       <div className="mx-auto w-full max-w-[1400px] px-0 pb-0 sm:px-4 sm:pb-6 lg:px-6">
-        <div className="min-h-svh overflow-hidden bg-window shadow-window sm:min-h-[calc(100svh-3.5rem)] sm:rounded-window">
+        <div className="min-h-svh bg-window shadow-window sm:min-h-[calc(100svh-3.5rem)] sm:rounded-window">
           {/* Chrome sticks to the viewport as the page scrolls past it. On
               desktop it clears the menubar; below that there is none. */}
-          <div className="sticky top-0 z-40 lg:top-7">
+          <div className="sticky top-0 z-40 overflow-hidden sm:rounded-t-window lg:top-7">
             <div className="flex h-10 items-center gap-3 border-hairline border-b bg-chrome/80 px-4 backdrop-blur-xl">
               <TrafficLights />
               <p className="min-w-0 flex-1 truncate text-center font-semibold text-[0.8125rem] text-foreground">

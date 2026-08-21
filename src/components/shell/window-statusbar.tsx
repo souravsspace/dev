@@ -7,7 +7,7 @@ import { site, socials } from "@/data/site";
  */
 export function WindowStatusbar() {
   return (
-    <footer className="flex flex-col gap-2 border-hairline border-t bg-chrome/70 px-4 py-2.5 text-micro text-muted-foreground backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+    <footer className="flex flex-col gap-2 border-hairline border-t bg-chrome/70 px-4 py-2.5 text-micro text-muted-foreground backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:rounded-b-window">
       <p className="flex items-center gap-1.5">
         <span className="size-1.5 shrink-0 rounded-full bg-live" />
         {site.location} · {site.availability}
