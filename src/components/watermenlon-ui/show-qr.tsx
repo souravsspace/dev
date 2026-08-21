@@ -8,7 +8,7 @@ import {
   type Transition,
 } from "motion/react";
 import { QRCodeSVG } from "qrcode.react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { IoQrCodeOutline } from "react-icons/io5";
 import useMeasure from "react-use-measure";
 
@@ -46,6 +46,19 @@ export const ShowQr = ({
     type: "spring",
     visualDuration: 0.35,
   };
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(value);
+    setIsCopied(true);
+    onCopy?.();
+  }, [onCopy, value]);
+
+  const handleCollapse = useCallback(() => {
+    setIsExpanded(false);
+    setIsCopied(false);
+  }, []);
+
+  const handleExpand = useCallback(() => setIsExpanded(true), []);
 
   return (
     <div className="flex w-full items-center justify-center overflow-hidden">
@@ -94,14 +107,11 @@ export const ShowQr = ({
                   </motion.div>
 
                   <div className="flex w-full items-center gap-2">
-                    <motion.div
+                    <motion.button
                       className="flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-full border border-gray-200 bg-white p-2 font-medium text-lg dark:border-white/10 dark:bg-neutral-950"
                       layout
-                      onClick={() => {
-                        navigator.clipboard.writeText(value);
-                        setIsCopied(true);
-                        onCopy?.();
-                      }}
+                      onClick={handleCopy}
+                      type="button"
                     >
                       <motion.div layout>
                         <Link />
@@ -112,31 +122,31 @@ export const ShowQr = ({
                         to="Copied"
                       />
                       <motion.span layout>Link</motion.span>
-                    </motion.div>
+                    </motion.button>
 
-                    <div
+                    <button
+                      aria-label="Hide QR code"
                       className="flex cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white p-2 dark:border-white/10 dark:bg-neutral-950"
-                      onClick={() => {
-                        setIsExpanded(false);
-                        setIsCopied(false);
-                      }}
+                      onClick={handleCollapse}
+                      type="button"
                     >
                       <X />
-                    </div>
+                    </button>
                   </div>
                 </motion.div>
               ) : (
-                <motion.div
+                <motion.button
                   animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                  className="flex cursor-pointer items-center justify-center gap-1 px-4 py-3 font-medium text-neutral-900 dark:text-white"
+                  className="flex w-full cursor-pointer items-center justify-center gap-1 px-4 py-3 font-medium text-neutral-900 dark:text-white"
                   exit={{ filter: "blur(4px)", opacity: 0 }}
                   initial={{ filter: "blur(4px)", opacity: 0 }}
                   key="collapsed"
-                  onClick={() => setIsExpanded(true)}
+                  onClick={handleExpand}
+                  type="button"
                 >
                   <IoQrCodeOutline className="size-6" />
                   <span>{buttonLabel}</span>
-                </motion.div>
+                </motion.button>
               )}
             </AnimatePresence>
           </div>
@@ -156,35 +166,40 @@ const AnimatedText = ({
   isCopied: boolean;
 }) => {
   const activeText = isCopied ? to : from;
+  const glyphs = useMemo(
+    () =>
+      activeText.split("").map((char, index) => ({
+        char: char === " " ? "\u00A0" : char,
+        delay: 0.03 * index,
+        id: `${index}-${char}`,
+      })),
+    [activeText]
+  );
 
   return (
     <div className="flex text-lg tracking-tight will-change-transform">
       <AnimatePresence initial={false} mode="popLayout">
-        {activeText.split("").map((char, index) => {
-          const displayChar = char === " " ? "\u00A0" : char;
-
-          return (
-            <motion.span
-              animate={{
-                opacity: 1,
-                scale: 1,
-                transition: {
-                  damping: 20,
-                  delay: 0.03 * index,
-                  stiffness: 200,
-                  type: "spring",
-                },
-                y: 0,
-              }}
-              exit={{ opacity: 0, scale: 0.7, y: -5 }}
-              initial={{ opacity: 0, scale: 0.7, y: 5 }}
-              key={char + index}
-              layout
-            >
-              {displayChar}
-            </motion.span>
-          );
-        })}
+        {glyphs.map((glyph) => (
+          <motion.span
+            animate={{
+              opacity: 1,
+              scale: 1,
+              transition: {
+                damping: 20,
+                delay: glyph.delay,
+                stiffness: 200,
+                type: "spring",
+              },
+              y: 0,
+            }}
+            exit={{ opacity: 0, scale: 0.7, y: -5 }}
+            initial={{ opacity: 0, scale: 0.7, y: 5 }}
+            key={glyph.id}
+            layout
+          >
+            {glyph.char}
+          </motion.span>
+        ))}
       </AnimatePresence>
     </div>
   );
