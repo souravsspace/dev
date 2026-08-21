@@ -8,13 +8,27 @@ const badgeVariants = cva(
   {
     compoundVariants: [
       {
-        class: "bg-amber/25 text-[oklch(0.38_0.09_62)]",
+        class: "bg-graphite text-graphite-ink",
         tone: "acquired",
         variant: "solid",
       },
-      { class: "bg-amber/20 text-amber", tone: "acquired", variant: "onTile" },
       {
-        class: "bg-live/20 text-[oklch(0.42_0.11_152)]",
+        class: "bg-graphite-ink/15 text-graphite-ink",
+        tone: "acquired",
+        variant: "onTile",
+      },
+      {
+        class: "bg-ember/12 text-ember",
+        tone: "acquiring",
+        variant: "solid",
+      },
+      {
+        class: "bg-ember/20 text-ember",
+        tone: "acquiring",
+        variant: "onTile",
+      },
+      {
+        class: "bg-live/15 text-[oklch(0.42_0.11_152)]",
         tone: "live",
         variant: "solid",
       },
@@ -40,6 +54,7 @@ const badgeVariants = cva(
     variants: {
       tone: {
         acquired: "",
+        acquiring: "",
         building: "",
         live: "",
         neutral: "",
@@ -55,7 +70,8 @@ const badgeVariants = cva(
 );
 
 const dotTone: Record<string, string> = {
-  acquired: "bg-amber",
+  acquired: "bg-graphite-ink",
+  acquiring: "bg-ember",
   building: "bg-ember",
   live: "bg-live",
   neutral: "bg-current",
