@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 
-import { posts } from "@/data/writing";
+import { posts, readingMinutes } from "@/data/writing";
 import { EASE_OUT, sectionReveal, VIEWPORT } from "@/lib/motion";
 
 /**
@@ -78,7 +78,7 @@ export function WritingSection() {
                   })}
                 </time>
                 <span aria-hidden="true">·</span>
-                <span>{featured.readingMinutes} min read</span>
+                <span>{readingMinutes(featured)} min read</span>
               </p>
 
               <h3 className="mt-3 max-w-[24ch] text-balance font-bold font-display text-[clamp(1.5rem,2.6vw,2.125rem)] text-foreground leading-[1.1] tracking-[-0.03em] underline-offset-[6px] group-hover:underline">
@@ -128,7 +128,7 @@ export function WritingSection() {
                     {post.title}
                   </span>
                   <span className="shrink-0 text-meta text-muted-foreground sm:ml-auto">
-                    {post.readingMinutes} min
+                    {readingMinutes(post)} min
                   </span>
                 </Link>
               </li>
