@@ -14,26 +14,24 @@ const spanClass: Record<Project["span"], string> = {
   wide: "sm:col-span-2 lg:col-span-6",
 };
 
-const glyphSize: Record<Project["span"], string> = {
-  full: "size-20 sm:size-24",
-  half: "size-16 sm:size-20",
-  wide: "size-20 sm:size-24",
-};
-
 /**
- * One product, on a graphite tile.
+ * One product, on paper.
  *
- * Sizes vary by design: a uniform icon-heading-paragraph grid is the exact
- * template look this site is trying not to be. The glyph animates from the
- * tile's hover and focus state, so keyboard users get the same signal a
- * pointer does.
+ * The tiles used to be graphite slabs. With the site light-only that read as
+ * four black holes punched through the page, so the ink moved inward: the tile
+ * is paper, and the graphite is now the little device in the artwork. That
+ * also lets the glyph be the darkest thing in the section, which is where the
+ * eye should land.
+ *
+ * Spans vary on purpose. A uniform icon-heading-paragraph grid is the exact
+ * template look this site is avoiding.
  */
 export function ProjectTile({ project }: { project: Project }) {
   const [active, setActive] = useState(false);
 
   const engage = useCallback(() => setActive(true), []);
   const disengage = useCallback(() => setActive(false), []);
-  const isWideLayout = project.span !== "half";
+  const isWide = project.span !== "half";
 
   return (
     <motion.article
@@ -44,62 +42,70 @@ export function ProjectTile({ project }: { project: Project }) {
       whileInView="visible"
     >
       <motion.div
-        animate={{ y: active ? -4 : 0 }}
-        className="flex h-full flex-col gap-6 overflow-hidden rounded-tile bg-tile p-6 text-tile-ink shadow-tile sm:p-7"
+        animate={{ y: active ? -3 : 0 }}
+        className={cn(
+          "flex h-full flex-col gap-6 overflow-hidden rounded-tile bg-window p-6 ring-[0.5px] ring-hairline sm:p-7",
+          active ? "shadow-tile-raised" : "shadow-tile"
+        )}
         onBlur={disengage}
         onFocus={engage}
         onPointerEnter={engage}
         onPointerLeave={disengage}
-        transition={{ duration: 0.28, ease: EASE_OUT }}
+        transition={{ duration: 0.3, ease: EASE_OUT }}
       >
         <div
           className={cn(
-            "flex gap-6",
-            isWideLayout
-              ? "flex-col-reverse sm:flex-row sm:items-start sm:justify-between"
+            "flex gap-7",
+            isWide
+              ? "flex-col-reverse sm:flex-row sm:items-center sm:justify-between"
               : "flex-col-reverse"
           )}
         >
           <div className="min-w-0">
-            <Badge dot tone={project.status} variant="onTile">
-              {project.status === "acquired"
-                ? project.statusNote
-                : statusLabel[project.status]}
-            </Badge>
+            <div className="flex items-center gap-2.5">
+              <Badge dot tone={project.status}>
+                {statusLabel[project.status]}
+              </Badge>
+              {project.status === "acquired" ? (
+                <span className="text-meta text-muted-foreground">
+                  February 2026
+                </span>
+              ) : null}
+            </div>
 
-            <h3 className="mt-4 text-subtitle text-tile-ink">{project.name}</h3>
-            <p className="mt-1 text-meta text-tile-ink/55">{project.role}</p>
+            <h3 className="mt-4 text-foreground text-subtitle">
+              {project.name}
+            </h3>
+            <p className="mt-1 text-meta text-muted-foreground">
+              {project.role}
+            </p>
             <p
               className={cn(
-                "mt-4 text-[0.9375rem] text-tile-ink/70 leading-relaxed",
-                isWideLayout ? "max-w-[58ch]" : ""
+                "mt-4 text-[0.9375rem] text-muted-foreground leading-relaxed",
+                isWide ? "max-w-[54ch]" : ""
               )}
             >
               {project.summary}
             </p>
           </div>
 
+          {/* The artwork sits in a recessed well, like a product shot on a
+              tray rather than an icon dropped onto the card. */}
           <div
             className={cn(
-              "relative shrink-0 text-tile-ink",
-              glyphSize[project.span]
+              "flex shrink-0 items-center justify-center rounded-2xl bg-sunken shadow-inset",
+              isWide ? "w-full p-4 sm:w-56 sm:p-5" : "w-full p-4"
             )}
           >
-            {/* A soft bloom behind the glyph, so the tile has a light source
-                rather than a flat icon dropped onto it. */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-6 rounded-full bg-amber/12 blur-2xl transition-opacity duration-300 group-hover:bg-amber/20"
-            />
-            <div className="relative size-full">
+            <div className={cn(isWide ? "w-40" : "w-36")}>
               <Glyph active={active} name={project.glyph} />
             </div>
           </div>
         </div>
 
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-hairline border-t pt-4">
           <Link
-            className="rounded-sm font-medium text-[0.9375rem] text-tile-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-amber focus-visible:outline-offset-2"
+            className="rounded-sm font-medium text-[0.9375rem] text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
             params={{ slug: project.slug }}
             to="/work/$slug"
           >
@@ -109,7 +115,7 @@ export function ProjectTile({ project }: { project: Project }) {
 
           {project.url ? (
             <a
-              className="rounded-sm font-medium text-[0.9375rem] text-tile-ink/60 underline-offset-4 transition-colors hover:text-tile-ink hover:underline focus-visible:outline-2 focus-visible:outline-amber focus-visible:outline-offset-2"
+              className="rounded-sm font-medium text-[0.9375rem] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
               href={project.url}
               rel="noreferrer"
               target="_blank"

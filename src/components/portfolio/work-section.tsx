@@ -9,14 +9,14 @@ export function WorkSection() {
   return (
     <section
       aria-labelledby="work-heading"
-      className="scroll-mt-32 border-hairline border-t px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
+      className="scroll-mt-32 border-hairline border-t bg-sunken px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
       id="work"
     >
       <SectionHeading
         heading="Four products, shipped alone"
         id="work-heading"
         kicker="Work"
-        lead="One was acquired, two are live, one is being built now. Each of these went from an empty repository to something people used."
+        lead="One was acquired, one is in acquisition, one is live, and one is being built. Each went from an empty repository to something people paid for."
       />
 
       <motion.div
