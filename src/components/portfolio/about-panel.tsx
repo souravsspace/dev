@@ -37,15 +37,10 @@ export function AboutPanel() {
           >
             I ship the whole thing
           </h2>
-          <p className="mt-5 max-w-[46ch] text-[1.0625rem] text-muted-foreground leading-relaxed">
-            No handoff. I draw the screens, write the API, provision the
-            infrastructure it runs on and answer the support email. The things
-            that usually fall through the gaps between people do not fall,
-            because there are no gaps.
-          </p>
-          <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-foreground leading-relaxed">
-            It also means being wrong in public and fixing it myself. Four times
-            so far. That is where most of what I actually know came from.
+          <p className="mt-5 max-w-[42ch] text-[1.0625rem] text-muted-foreground leading-relaxed">
+            No handoff. I draw the screens, write the API, run the
+            infrastructure and answer the support email. Nothing falls through
+            the gaps between people, because there are no gaps.
           </p>
         </motion.div>
 
