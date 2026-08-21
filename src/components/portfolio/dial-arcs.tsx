@@ -15,7 +15,9 @@ const YEARS = ["2021", "2022", "2023", "2024", "2025", "2026"];
  * Here the numbers are the years of work, which makes the same device carry
  * some meaning: the further you scroll, the further the record turns.
  *
- * Purely decorative, so aria-hidden, and static under reduced motion.
+ * Purely decorative, so aria-hidden, and static under reduced motion. Pushed
+ * far enough off each edge that the numbers never sit behind the headline;
+ * hidden entirely below lg, where there is no margin for them to live in.
  */
 export function DialArcs() {
   const reduced = useReducedMotion();
@@ -39,13 +41,13 @@ export function DialArcs() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <motion.div
-        className="absolute top-1/2 -left-[34vw] size-[62vw] -translate-y-1/2"
+        className="absolute top-1/2 -left-[42vw] hidden size-[64vw] -translate-y-1/2 lg:block"
         style={reduced ? undefined : { rotate: left }}
       >
         <Dial glyphs={glyphs} />
       </motion.div>
       <motion.div
-        className="absolute top-1/2 -right-[34vw] size-[62vw] -translate-y-1/2"
+        className="absolute top-1/2 -right-[42vw] hidden size-[64vw] -translate-y-1/2 lg:block"
         style={reduced ? undefined : { rotate: right }}
       >
         <Dial glyphs={glyphs} />
@@ -56,7 +58,7 @@ export function DialArcs() {
 
 function Dial({ glyphs }: { glyphs: { angle: number; year: string }[] }) {
   return (
-    <svg className="size-full text-foreground/[0.055]" viewBox="0 0 400 400">
+    <svg className="size-full text-foreground/[0.03]" viewBox="0 0 400 400">
       <title>Years of work</title>
       <circle
         cx="200"

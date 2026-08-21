@@ -5,7 +5,7 @@ import { AnimatedHeadline } from "@/components/portfolio/animated-headline";
 import { DialArcs } from "@/components/portfolio/dial-arcs";
 import { MarkerUnderline } from "@/components/portfolio/marker-underline";
 import { Portrait } from "@/components/portfolio/portrait";
-import { Badge } from "@/components/ui/badge";
+import { StatusChip } from "@/components/portfolio/status-chip";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
 import { EASE_OUT } from "@/lib/motion";
@@ -24,9 +24,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.4, ease: EASE_OUT }}
           >
-            <Badge dot tone="live">
-              {site.location} · {site.availability}
-            </Badge>
+            <StatusChip />
           </motion.div>
 
           <AnimatedHeadline
