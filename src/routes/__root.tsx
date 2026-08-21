@@ -77,11 +77,13 @@ export const Route = createRootRoute({
   head: () => ({
     links: [
       { href: appCss, rel: "stylesheet" },
-      // The portrait doubles as the mark. SVG first for browsers that take it,
-      // .ico behind for the ones that do not.
-      { href: "/me.svg", rel: "icon", type: "image/svg+xml" },
+      // The portrait doubles as the mark, cropped and rounded so it survives
+      // 16px. SVG first for browsers that take it, .ico behind for the ones
+      // that do not. iOS ignores both, and masks its own corners, so it gets
+      // the square PNG.
+      { href: "/favicon.svg", rel: "icon", type: "image/svg+xml" },
       { href: "/favicon.ico", rel: "icon", sizes: "any" },
-      { href: "/me.svg", rel: "apple-touch-icon" },
+      { href: "/apple-touch-icon.png", rel: "apple-touch-icon", sizes: "180x180" },
       { href: "/manifest.json", rel: "manifest" },
     ],
     meta: [
