@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 
 import { ContactComposer } from "@/components/portfolio/contact-composer";
 import { CopyEmail } from "@/components/portfolio/copy-email";
-import { Badge } from "@/components/ui/badge";
 import { site, socials } from "@/data/site";
 import { sectionReveal, VIEWPORT } from "@/lib/motion";
 
@@ -56,6 +55,30 @@ export function ContactSection() {
             </p>
           </motion.div>
 
+          {/* Availability and location were two labelled rows, which made the
+              one fact worth reading look like a form field. They are one
+              status object now: state on top, where and when underneath. */}
+          <motion.div
+            className="flex items-start gap-3 rounded-xl bg-sunken p-4 shadow-inset"
+            initial="hidden"
+            variants={sectionReveal}
+            viewport={VIEWPORT}
+            whileInView="visible"
+          >
+            <span className="relative mt-1.5 flex size-2 shrink-0">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-live opacity-70" />
+              <span className="relative inline-flex size-2 rounded-full bg-live" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-medium text-[0.9375rem] text-foreground">
+                {site.availability}
+              </p>
+              <p className="mt-0.5 text-meta text-muted-foreground">
+                {site.location} · GMT+6 · replies in my evening
+              </p>
+            </div>
+          </motion.div>
+
           <motion.dl
             className="flex flex-col gap-4 border-hairline border-t pt-6"
             initial="hidden"
@@ -63,26 +86,6 @@ export function ContactSection() {
             viewport={VIEWPORT}
             whileInView="visible"
           >
-            <div>
-              <dt className="text-micro text-muted-foreground uppercase tracking-wider">
-                Availability
-              </dt>
-              <dd className="mt-1.5">
-                <Badge dot tone="live">
-                  {site.availability}
-                </Badge>
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-micro text-muted-foreground uppercase tracking-wider">
-                Based in
-              </dt>
-              <dd className="mt-1 text-[0.9375rem] text-foreground">
-                {site.location}, GMT+6
-              </dd>
-            </div>
-
             <div>
               <dt className="text-micro text-muted-foreground uppercase tracking-wider">
                 Or write directly
