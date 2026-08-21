@@ -44,14 +44,15 @@ export function Hero() {
             One of them <MarkerUnderline delay={1.05}>sold.</MarkerUnderline>
           </motion.p>
 
+          {/* A quip, not a claim, so it is set as a maker's stamp rather than
+              as a paragraph of body copy. */}
           <motion.p
             animate={{ opacity: 1, y: 0 }}
-            className="mt-7 max-w-[46ch] text-muted-foreground leading-relaxed"
+            className="mt-7 font-medium text-meta text-muted-foreground/80 uppercase tracking-[0.16em]"
             initial={{ opacity: 0, y: 10 }}
             transition={{ delay: 0.66, duration: 0.45, ease: EASE_OUT }}
           >
-            {site.role} in {site.location}. I work alone, from the first sketch
-            to the thing people pay for.
+            Powered by caffeine &amp; bad ideas
           </motion.p>
 
           <motion.div
