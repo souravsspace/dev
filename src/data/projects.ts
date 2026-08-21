@@ -17,9 +17,18 @@ export interface StorySection {
   heading: string;
 }
 
+export interface StoryFact {
+  label: string;
+  value: string;
+}
+
 export interface Project {
+  /** Facts worth pulling out of the prose on the story page. */
+  facts: StoryFact[];
   glyph: GlyphName;
   name: string;
+  /** The one line worth setting large. Pulled out between story sections. */
+  pullQuote: string;
   role: string;
   slug: string;
   /** Tiles are deliberately different sizes; a uniform grid reads as template. */
@@ -42,8 +51,15 @@ export const statusLabel: Record<ProjectStatus, string> = {
 
 export const projects: Project[] = [
   {
+    facts: [
+      { label: "Built in", value: "14 months, solo" },
+      { label: "Runs on", value: "Cloudflare Workers, Durable Objects" },
+      { label: "Ended", value: "Acquired, February 2026" },
+    ],
     glyph: "unsent",
     name: "unsent.dev",
+    pullQuote:
+      "Send the mail, tell me what happened to it, get out of the way.",
     role: "Transactional email infrastructure",
     slug: "unsent",
     span: "wide",
@@ -70,8 +86,16 @@ export const projects: Project[] = [
         heading: "The interesting part",
       },
       {
-        body: "Acquired in February 2026. The buyer wanted the delivery pipeline rather than the brand, so the narrow scope turned out to be the asset.",
+        body: "Every request that would have widened the product got a polite no and a link to something that already did the job. Templates, scheduling, campaign views. Fourteen months of no. Each one lost me a specific person who had taken the trouble to write in, and I could read their email while I could not read the ten people who would have found the thing more confusing with the feature in it.",
+        heading: "What it does not do",
+      },
+      {
+        body: "Acquired in February 2026. The buyer wanted the delivery pipeline rather than the brand, so the narrowness turned out to be the asset rather than the marketing position. Every feature I had turned down was a piece of state I did not have to keep correct at three in the morning.",
         heading: "Outcome",
+      },
+      {
+        body: "I would build the status endpoint before the dashboard. I rebuilt the delivery timeline three times because it was the part I could see and therefore the part I could fiddle with, and nobody ever asked me for a nicer timeline. They asked for a straight answer about one message.",
+        heading: "What I would do differently",
       },
     ],
     summary:
@@ -80,8 +104,15 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
+    facts: [
+      { label: "Network calls", value: "None in the critical path" },
+      { label: "Conventions", value: "Four juristic methods" },
+      { label: "Status", value: "Live" },
+    ],
     glyph: "barakah",
     name: "heybarakah.app",
+    pullQuote:
+      "An app that shows a spinner at maghrib is not a slow app. It is a broken one.",
     role: "A prayer lock app for Muslims",
     slug: "heybarakah",
     span: "half",
@@ -102,8 +133,16 @@ export const projects: Project[] = [
         heading: "The interesting part",
       },
       {
-        body: "Live. The metric that matters is not installs, it is whether people still open it in month three.",
+        body: "Above roughly 48 degrees latitude there are summer nights where the sun never drops far enough for isha to have a real time. There is no correct answer for what to show, only conventions different communities follow, so the app asks once and then never asks again.",
+        heading: "The edge case that took longest",
+      },
+      {
+        body: "Live. The metric that matters is not installs, it is whether someone still opens it in month three. That is the only number I look at.",
         heading: "Outcome",
+      },
+      {
+        body: "I would cut the statistics screen entirely. It was the first thing I built and it is the thing that pulls the product back toward being a tracker, which is the category I was trying to leave.",
+        heading: "What I would do differently",
       },
     ],
     summary:
@@ -112,8 +151,15 @@ export const projects: Project[] = [
     year: "2025",
   },
   {
+    facts: [
+      { label: "Cookies", value: "None" },
+      { label: "Retained", value: "A daily hash, then nothing" },
+      { label: "Status", value: "Live, in acquisition" },
+    ],
     glyph: "sonex",
     name: "trysonex.com",
+    pullQuote:
+      "Decide what you will never collect, then find out what is still answerable.",
     role: "Privacy-first web analytics",
     slug: "trysonex",
     span: "half",
@@ -134,7 +180,15 @@ export const projects: Project[] = [
         heading: "The interesting part",
       },
       {
-        body: "Live, and currently in acquisition. Small, profitable, and cheap to run because there is very little to store.",
+        body: "It costs accuracy at the margins. Someone who changes network mid-session counts twice. Someone on a shared corporate IP with an identical browser might count once. A number that is roughly right and structurally incapable of being abused beats a number that is exactly right because it followed someone home.",
+        heading: "What it costs",
+      },
+      {
+        body: "There is very little to store, so it runs on a rounding error of infrastructure, and there is no database of personal data to secure, breach, subpoena or migrate. The constraint that looked like a limitation is the cheapest thing about it.",
+        heading: "The unexpected benefit",
+      },
+      {
+        body: "Live, and currently in acquisition.",
         heading: "Outcome",
       },
     ],
@@ -144,8 +198,15 @@ export const projects: Project[] = [
     year: "2025",
   },
   {
+    facts: [
+      { label: "Target", value: "Under 15 seconds per meal" },
+      { label: "Platform", value: "React Native" },
+      { label: "Status", value: "In progress" },
+    ],
     glyph: "sana",
     name: "sana",
+    pullQuote:
+      "Everything else exists only if it does not push that number up.",
     role: "A nutrition tracker for food and macro logging",
     slug: "sana",
     span: "full",
@@ -162,8 +223,12 @@ export const projects: Project[] = [
         heading: "What I am building",
       },
       {
-        body: "In progress.",
-        heading: "Outcome",
+        body: "Seconds to log a meal. That is the number the whole product is judged on, and it is the reason the food database is deliberately small and opinionated rather than exhaustive. Two million entries and a search that makes you scroll past nineteen brands of rice to find rice is not a feature, it is the failure.",
+        heading: "The only metric",
+      },
+      {
+        body: "In progress. The open question is whether the logging flow holds up past the fortnight mark, which is where every other tracker I have used lost me.",
+        heading: "Where it is",
       },
     ],
     summary:
