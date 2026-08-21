@@ -4,60 +4,62 @@
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/gabarito";
 
-@custom-variant dark (&:is(.dark *));
+/* Light only, on purpose. See DESIGN.md > Theme. */
 
 :root {
-  /* Surfaces. Every neutral is tinted toward the amber hue; nothing is
-     pure black or pure white. */
-  --desktop: oklch(0.905 0.008 72);
-  --window: oklch(0.985 0.004 85);
-  --chrome: oklch(0.955 0.005 80);
-  --tile: oklch(0.22 0.012 60);
-  --tile-ink: oklch(0.95 0.006 80);
-  --hairline: oklch(0.87 0.006 75);
+  --window: oklch(0.992 0.003 86);
+  --chrome: oklch(0.968 0.004 82);
+  --sunken: oklch(0.951 0.005 80);
+  --desktop: oklch(0.898 0.008 76);
+  --hairline: oklch(0.883 0.005 78);
 
-  /* The portrait is line art: its dark strokes must stay dark in both
-     appearances. Tying it to --foreground/--window flipped the whole ramp and
-     turned the hair white in dark mode, so it gets its own pair. */
+  /* Graphite. Carried by the small objects inside the artwork now, rather
+     than by whole panels. */
+  --graphite: oklch(0.235 0.012 62);
+  --graphite-ink: oklch(0.955 0.005 82);
+
+  /* The portrait is line art and must stay the right way up. */
   --portrait-ink: oklch(0.17 0.012 62);
   --portrait-plate: oklch(0.975 0.005 82);
 
-  /* Accents */
-  --amber: oklch(0.83 0.16 78);
-  --ember: oklch(0.55 0.17 42);
-  --live: oklch(0.62 0.13 152);
+  /* Accents. The palette is monochrome: black carries emphasis, and the only
+     two colours left are functional. --live marks something running, --ember
+     is the marker pen, which has to be a colour or it disappears into the
+     black headline it rings. */
+  --ember: oklch(0.52 0.17 40);
+  --live: oklch(0.58 0.13 152);
 
-  /* shadcn/base semantic tokens, remapped onto the warm palette */
+  /* shadcn/base semantic tokens, mapped onto the warm palette */
   --background: var(--window);
-  --foreground: oklch(0.19 0.012 62);
-  --card: oklch(0.985 0.004 85);
-  --card-foreground: oklch(0.19 0.012 62);
-  --popover: oklch(0.99 0.004 85);
-  --popover-foreground: oklch(0.19 0.012 62);
-  --primary: oklch(0.22 0.012 60);
-  --primary-foreground: oklch(0.97 0.006 80);
-  --secondary: oklch(0.945 0.006 78);
+  --foreground: oklch(0.185 0.012 62);
+  --card: var(--window);
+  --card-foreground: oklch(0.185 0.012 62);
+  --popover: oklch(0.995 0.003 86);
+  --popover-foreground: oklch(0.185 0.012 62);
+  --primary: var(--graphite);
+  --primary-foreground: var(--graphite-ink);
+  --secondary: var(--sunken);
   --secondary-foreground: oklch(0.24 0.012 62);
-  --muted: oklch(0.945 0.006 78);
-  --muted-foreground: oklch(0.52 0.014 68);
-  --accent: oklch(0.945 0.006 78);
+  --muted: var(--sunken);
+  --muted-foreground: oklch(0.505 0.014 68);
+  --accent: var(--sunken);
   --accent-foreground: oklch(0.24 0.012 62);
   --destructive: oklch(0.55 0.19 27);
   --border: var(--hairline);
   --input: var(--hairline);
   --ring: oklch(0.72 0.09 74);
-  --chart-1: var(--amber);
-  --chart-2: var(--ember);
-  --chart-3: var(--live);
-  --chart-4: oklch(0.52 0.014 68);
-  --chart-5: oklch(0.32 0.012 62);
+  --chart-1: var(--graphite);
+  --chart-2: oklch(0.42 0.012 62);
+  --chart-3: oklch(0.62 0.012 66);
+  --chart-4: oklch(0.505 0.014 68);
+  --chart-5: var(--ember);
   --radius: 0.625rem;
   --sidebar: var(--chrome);
-  --sidebar-foreground: oklch(0.19 0.012 62);
-  --sidebar-primary: oklch(0.22 0.012 60);
-  --sidebar-primary-foreground: oklch(0.97 0.006 80);
-  --sidebar-accent: oklch(0.925 0.008 78);
-  --sidebar-accent-foreground: oklch(0.22 0.012 60);
+  --sidebar-foreground: oklch(0.185 0.012 62);
+  --sidebar-primary: var(--graphite);
+  --sidebar-primary-foreground: var(--graphite-ink);
+  --sidebar-accent: oklch(0.93 0.007 78);
+  --sidebar-accent-foreground: var(--graphite);
   --sidebar-border: var(--hairline);
   --sidebar-ring: oklch(0.72 0.09 74);
 
@@ -68,67 +70,18 @@
 
   /* Layered macOS window shadow: hairline, contact, mid, ambient. */
   --shadow-window:
-    0 0 0 0.5px var(--hairline), 0 1px 2px oklch(0 0 0 / 0.06),
-    0 12px 28px oklch(0 0 0 / 0.1), 0 40px 80px oklch(0 0 0 / 0.12);
-  --shadow-tile: 0 1px 2px oklch(0 0 0 / 0.06), 0 10px 24px oklch(0 0 0 / 0.1);
+    0 0 0 0.5px var(--hairline), 0 1px 2px oklch(0 0 0 / 0.05),
+    0 12px 28px oklch(0 0 0 / 0.08), 0 40px 80px oklch(0 0 0 / 0.1);
+  --shadow-tile:
+    0 1px 2px oklch(0 0 0 / 0.05), 0 8px 20px oklch(0.3 0.02 62 / 0.07);
+  --shadow-tile-raised:
+    0 2px 4px oklch(0 0 0 / 0.06), 0 16px 36px oklch(0.3 0.02 62 / 0.12);
   --shadow-popover:
-    0 1px 2px oklch(0 0 0 / 0.08), 0 12px 32px oklch(0 0 0 / 0.16);
-}
-
-.dark {
-  /* A tonal remap, not an inversion. Accents lose chroma so they do not
-     glare against the darker ground. */
-  --desktop: oklch(0.16 0.008 62);
-  --window: oklch(0.21 0.01 62);
-  --chrome: oklch(0.25 0.01 62);
-  --tile: oklch(0.17 0.01 60);
-  --tile-ink: oklch(0.93 0.006 80);
-  --hairline: oklch(1 0 0 / 10%);
-
-  /* Ink holds; the plate is dimmed so it does not glare against the dark
-     window. The portrait stays the right way up. */
-  --portrait-ink: oklch(0.17 0.012 62);
-  --portrait-plate: oklch(0.86 0.008 80);
-
-  --amber: oklch(0.79 0.13 78);
-  --ember: oklch(0.65 0.14 42);
-  --live: oklch(0.68 0.11 152);
-
-  --background: var(--window);
-  --foreground: oklch(0.95 0.005 80);
-  --card: oklch(0.25 0.01 62);
-  --card-foreground: oklch(0.95 0.005 80);
-  --popover: oklch(0.26 0.01 62);
-  --popover-foreground: oklch(0.95 0.005 80);
-  --primary: oklch(0.93 0.008 80);
-  --primary-foreground: oklch(0.2 0.01 62);
-  --secondary: oklch(0.3 0.01 62);
-  --secondary-foreground: oklch(0.95 0.005 80);
-  --muted: oklch(0.3 0.01 62);
-  --muted-foreground: oklch(0.72 0.012 72);
-  --accent: oklch(0.31 0.012 62);
-  --accent-foreground: oklch(0.95 0.005 80);
-  --destructive: oklch(0.68 0.17 25);
-  --border: var(--hairline);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.07 74);
-  --chart-4: oklch(0.72 0.012 72);
-  --chart-5: oklch(0.85 0.008 78);
-  --sidebar: var(--chrome);
-  --sidebar-foreground: oklch(0.95 0.005 80);
-  --sidebar-primary: oklch(0.93 0.008 80);
-  --sidebar-primary-foreground: oklch(0.2 0.01 62);
-  --sidebar-accent: oklch(0.32 0.012 62);
-  --sidebar-accent-foreground: oklch(0.95 0.005 80);
-  --sidebar-border: var(--hairline);
-  --sidebar-ring: oklch(0.6 0.07 74);
-
-  --shadow-window:
-    0 0 0 0.5px oklch(1 0 0 / 12%), 0 1px 2px oklch(0 0 0 / 0.3),
-    0 12px 28px oklch(0 0 0 / 0.4), 0 40px 80px oklch(0 0 0 / 0.5);
-  --shadow-tile: 0 1px 2px oklch(0 0 0 / 0.3), 0 10px 24px oklch(0 0 0 / 0.35);
-  --shadow-popover:
-    0 1px 2px oklch(0 0 0 / 0.4), 0 12px 32px oklch(0 0 0 / 0.5);
+    0 1px 2px oklch(0 0 0 / 0.08), 0 12px 32px oklch(0 0 0 / 0.14);
+  /* Recessed panels: the light lands on the bottom lip, not the top. */
+  --shadow-inset:
+    inset 0 1px 2px oklch(0.3 0.02 62 / 0.06), inset 0 0 0 0.5px var(--hairline);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -139,10 +92,10 @@
   --color-desktop: var(--desktop);
   --color-window: var(--window);
   --color-chrome: var(--chrome);
-  --color-tile: var(--tile);
-  --color-tile-ink: var(--tile-ink);
+  --color-sunken: var(--sunken);
   --color-hairline: var(--hairline);
-  --color-amber: var(--amber);
+  --color-graphite: var(--graphite);
+  --color-graphite-ink: var(--graphite-ink);
   --color-ember: var(--ember);
   --color-live: var(--live);
   --color-portrait-plate: var(--portrait-plate);
@@ -191,7 +144,9 @@
 
   --shadow-window: var(--shadow-window);
   --shadow-tile: var(--shadow-tile);
+  --shadow-tile-raised: var(--shadow-tile-raised);
   --shadow-popover: var(--shadow-popover);
+  --shadow-inset: var(--shadow-inset);
 
   --ease-out-quint: var(--ease-out);
 
@@ -212,8 +167,8 @@
     @apply font-sans;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    /* Chrome sticks below the menubar; anchors must clear it. */
-    scroll-padding-top: 7.5rem;
+    /* 40px titlebar + 48px toolbar, plus a little air. */
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -226,8 +181,8 @@
   }
 
   ::selection {
-    color: oklch(0.19 0.012 62);
-    background: var(--amber);
+    color: var(--graphite-ink);
+    background: var(--graphite);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -269,8 +224,8 @@
   letter-spacing: -0.02em;
 }
 
-/* The desktop wallpaper grain. Kept as a data URI so the backdrop stays
-   self-contained and costs no request. */
+/* Paper grain. A data URI so the backdrop stays self-contained and costs no
+   request. Very low opacity; it exists to keep large flat fills from banding. */
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
