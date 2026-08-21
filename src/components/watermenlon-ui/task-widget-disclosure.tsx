@@ -3,7 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Check, ChevronDown, MoreHorizontal } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import type React from "react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { BiSolidHourglassBottom } from "react-icons/bi";
 import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 
@@ -38,6 +38,15 @@ interface Props {
 export const TaskWidget: React.FC<Props> = ({ data }) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const toggleOpen = useCallback(() => setIsOpen((open) => !open), []);
+
+  const handleKeyDown = useCallback((event: React.KeyboardEvent) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setIsOpen((open) => !open);
+    }
+  }, []);
+
   const Transition = {
     duration: 0.3,
     ease: [0.25, 0.1, 0.25, 1],
@@ -46,6 +55,7 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
   return (
     <LayoutGroup>
       <motion.div
+        aria-expanded={isOpen}
         className={`relative w-full cursor-pointer select-none overflow-hidden border-2 border-neutral-100 bg-white shadow-xl transition-colors sm:w-[440px] dark:border-neutral-800 dark:bg-neutral-950 ${
           isOpen
             ? "rounded-[24px] p-5 sm:rounded-[26px] sm:p-[22px]"
@@ -53,7 +63,10 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
         }`}
         initial={false}
         layout
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggleOpen}
+        onKeyDown={handleKeyDown}
+        role="button"
+        tabIndex={0}
         transition={Transition}
       >
         {/* --- Header Section --- */}
@@ -149,7 +162,7 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
 
         {/* --- Collapsed Sub-Header --- */}
         <AnimatePresence mode="popLayout">
-          {!isOpen && (
+          {isOpen ? null : (
             <motion.div
               animate={{ opacity: 1, y: 0 }}
               className="mt-3 flex items-center justify-between px-1"
@@ -198,12 +211,15 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
                 </div>
               </div>
               <div className="flex -space-x-2">
-                {data.assignees.map((u, i) => (
+                {data.assignees.map((u) => (
                   <motion.img
+                    alt={u.name}
                     className="h-7 w-7 rounded-full border-2 border-neutral-200 shadow-lg sm:h-8 sm:w-8 dark:border-neutral-700"
-                    key={i}
+                    height={32}
+                    key={u.name}
                     layoutId={`avatar-${u.name}`}
                     src={u.avatar}
+                    width={32}
                   />
                 ))}
               </div>
@@ -213,7 +229,7 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
 
         {/* --- Expanded Content --- */}
         <AnimatePresence mode="popLayout">
-          {isOpen && (
+          {isOpen ? (
             <motion.div
               animate={{ opacity: 1, y: 0 }}
               className="mt-6 origin-top"
@@ -288,13 +304,13 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
                     <div
                       className={`flex h-5 w-5 items-center justify-center rounded-full border-[1.7px] transition-colors ${task.completed ? "border-neutral-600 bg-neutral-600 dark:border-neutral-200 dark:bg-neutral-200" : "border-neutral-300 bg-white dark:border-neutral-600 dark:bg-transparent"}`}
                     >
-                      {task.completed && (
+                      {task.completed ? (
                         <Check
                           className="text-white dark:text-black"
                           size={12}
                           strokeWidth={3}
                         />
-                      )}
+                      ) : null}
                     </div>
                     <span
                       className={`ml-3 font-medium text-base transition-colors ${task.completed ? "text-neutral-400 dark:text-neutral-500" : "text-neutral-500 dark:text-neutral-300"}`}
@@ -340,10 +356,10 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
                     layoutId: "status",
                     val: data.status,
                   },
-                ].map((item, i) => (
+                ].map((item) => (
                   <motion.div
                     className="flex items-center gap-4 px-1 font-medium sm:gap-8"
-                    key={i}
+                    key={item.layoutId}
                   >
                     <div className="flex min-w-[80px] items-center gap-3 text-neutral-600 transition-colors sm:min-w-[100px] dark:text-neutral-200">
                       <motion.div
@@ -376,16 +392,18 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
 
               {/* Assignees */}
               <div className="flex flex-wrap gap-2">
-                {data.assignees.map((user, i) => (
+                {data.assignees.map((user) => (
                   <motion.div
                     className="flex items-center gap-2 rounded-full border-[1.58px] border-neutral-200 py-1 pr-4 pl-1.5 shadow-sm transition-colors dark:border-neutral-700 dark:bg-neutral-800"
-                    key={i}
+                    key={user.name}
                   >
                     <motion.img
+                      alt={user.name}
                       className="h-7 w-7 rounded-full object-cover"
+                      height={28}
                       layoutId={`avatar-${user.name}`}
                       src={user.avatar}
-                      title="avatar"
+                      width={28}
                     />
                     <span className="font-semibold text-neutral-500 text-sm transition-colors dark:text-neutral-200">
                       {user.name}
@@ -394,7 +412,7 @@ export const TaskWidget: React.FC<Props> = ({ data }) => {
                 ))}
               </div>
             </motion.div>
-          )}
+          ) : null}
         </AnimatePresence>
       </motion.div>
     </LayoutGroup>
