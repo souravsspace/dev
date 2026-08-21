@@ -1,49 +1,98 @@
 import { motion } from "motion/react";
 
-import { SectionHeading } from "@/components/portfolio/section-heading";
 import { stack } from "@/data/site";
-import { sectionReveal, VIEWPORT } from "@/lib/motion";
+import { STAGGER, sectionReveal, staggerParent, VIEWPORT } from "@/lib/motion";
 
 /**
  * Who, and what with.
  *
- * The stack is a spec sheet on hairlines, in the shape of the About This Mac
- * panel, rather than the usual grid of skill cards. It is denser, it scans
- * faster, and it does not repeat the card pattern the work section already
- * owns.
+ * Two columns rather than a heading stacked over a table: the narrative holds
+ * the left, the spec sheet holds the right, and the eye can take either first.
+ *
+ * The spec sheet is a recessed panel with right-aligned labels and the values
+ * broken into individual chips. Comma-joined strings read as one long run of
+ * text and nobody parses them; chips are countable at a glance, which is the
+ * only thing that list is for.
  */
 export function AboutPanel() {
   return (
-    <section className="border-hairline border-t px-6 py-16 sm:px-10 sm:py-20 lg:px-14">
-      <SectionHeading
-        heading="Full-stack product engineer"
-        kicker="Who"
-        lead="I work alone, from the first sketch to the thing people pay for. That means the interface, the backend, the infrastructure it runs on, and the decisions in between. Four products so far. One of them was acquired, two are live, and one is being built now."
-      />
-
-      <motion.dl
-        className="mt-10 overflow-hidden rounded-2xl bg-muted/50 ring-[0.5px] ring-hairline"
-        initial="hidden"
-        variants={sectionReveal}
-        viewport={VIEWPORT}
-        whileInView="visible"
-      >
-        {stack.map((group, index) => (
-          <div
-            className={`flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-8 sm:px-6 ${
-              index > 0 ? "border-hairline border-t" : ""
-            }`}
-            key={group.label}
+    <section
+      aria-labelledby="who-heading"
+      className="border-hairline border-t px-6 py-16 sm:px-10 sm:py-20 lg:px-14"
+    >
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <motion.div
+          className="lg:sticky lg:top-40 lg:self-start"
+          initial="hidden"
+          variants={sectionReveal}
+          viewport={VIEWPORT}
+          whileInView="visible"
+        >
+          <p className="font-semibold text-meta text-muted-foreground/80 uppercase tracking-[0.14em]">
+            Who
+          </p>
+          <h2
+            className="mt-3 text-balance text-foreground text-title"
+            id="who-heading"
           >
-            <dt className="w-32 shrink-0 font-medium text-meta text-muted-foreground">
-              {group.label}
-            </dt>
-            <dd className="text-[0.9375rem] text-foreground">
-              {group.items.join(", ")}
-            </dd>
+            Full-stack product engineer
+          </h2>
+          <p className="mt-5 max-w-[46ch] text-[1.0625rem] text-muted-foreground leading-relaxed">
+            I work alone, from the first sketch to the thing people pay for.
+            That means the interface, the backend, the infrastructure it runs
+            on, and the decisions in between.
+          </p>
+          <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-foreground leading-relaxed">
+            Four products so far. One was acquired, one is in acquisition, one
+            is live, and one is being built now.
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="overflow-hidden rounded-2xl bg-sunken shadow-inset"
+          initial="hidden"
+          variants={staggerParent(STAGGER.item)}
+          viewport={VIEWPORT}
+          whileInView="visible"
+        >
+          <div className="flex items-center gap-2 border-hairline border-b px-5 py-3">
+            <span aria-hidden="true" className="flex items-center gap-1.5">
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+            </span>
+            <p className="font-medium text-meta text-muted-foreground">
+              Toolchain
+            </p>
           </div>
-        ))}
-      </motion.dl>
+
+          <dl>
+            {stack.map((group, index) => (
+              <motion.div
+                className={`flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-baseline sm:gap-6 ${
+                  index > 0 ? "border-hairline border-t" : ""
+                }`}
+                key={group.label}
+                variants={sectionReveal}
+              >
+                <dt className="shrink-0 font-medium text-meta text-muted-foreground sm:w-24 sm:text-right">
+                  {group.label}
+                </dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span
+                      className="rounded-md bg-window px-2 py-1 text-[0.8125rem] text-foreground ring-[0.5px] ring-hairline"
+                      key={item}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
+        </motion.div>
+      </div>
     </section>
   );
 }
