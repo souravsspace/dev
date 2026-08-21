@@ -38,11 +38,11 @@ export default function Newsletter({
           {heading}
         </h2>
 
-        {subheading && (
+        {subheading ? (
           <p className="mb-8 max-w-xl text-balance text-lg opacity-90 sm:text-xl">
             {subheading}
           </p>
-        )}
+        ) : null}
 
         <form
           className="mx-auto mt-8 mb-6 flex w-full flex-col items-center gap-3 shadow-lg sm:mt-10 sm:max-w-xl sm:flex-row sm:gap-0 sm:rounded-full sm:bg-background sm:p-2"
@@ -62,11 +62,11 @@ export default function Newsletter({
           </Button>
         </form>
 
-        {disclaimer && (
+        {disclaimer ? (
           <p className="mx-auto mt-2 max-w-md text-balance text-center font-medium text-xs opacity-80 sm:text-sm">
             {disclaimer}
           </p>
-        )}
+        ) : null}
       </div>
     </div>
   );
