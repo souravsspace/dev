@@ -1,34 +1,9 @@
 import { useRouter } from "@tanstack/react-router";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Monitor,
-  Moon,
-  PanelLeft,
-  Sun,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, PanelLeft } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { type Theme, useTheme } from "@/components/theme/theme-provider";
-import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Button } from "@/components/ui/button";
+import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
-
-const THEME_OPTIONS = [
-  {
-    icon: <Sun aria-hidden="true" className="size-3.5" />,
-    label: "Light",
-    value: "light",
-  },
-  {
-    icon: <Moon aria-hidden="true" className="size-3.5" />,
-    label: "Dark",
-    value: "dark",
-  },
-  {
-    icon: <Monitor aria-hidden="true" className="size-3.5" />,
-    label: "Auto",
-    value: "system",
-  },
-] satisfies { icon: React.ReactNode; label: string; value: Theme }[];
 
 export interface WindowToolbarProps {
   onToggleSidebar: () => void;
@@ -50,7 +25,6 @@ export function WindowToolbar({
   title,
 }: WindowToolbarProps) {
   const router = useRouter();
-  const { setTheme, theme } = useTheme();
   const [canBack, setCanBack] = useState(false);
   // The platform exposes no way to ask whether a forward entry exists, so we
   // count our own: going back creates one, a new push discards them.
@@ -107,13 +81,13 @@ export function WindowToolbar({
         {title}
       </p>
 
-      <SegmentedControl
-        label="Appearance"
-        onChange={setTheme}
-        options={THEME_OPTIONS}
-        showLabels={false}
-        value={theme}
-      />
+      <Button
+        className="h-7 rounded-full px-3.5"
+        render={<a href={`mailto:${site.email}`} />}
+        size="sm"
+      >
+        Hire me
+      </Button>
     </div>
   );
 }
