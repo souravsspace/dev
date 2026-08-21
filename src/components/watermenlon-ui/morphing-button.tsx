@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FaBell } from "react-icons/fa6";
 
 interface MorphingButtonProps {
@@ -18,15 +18,12 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [email, setEmail] = useState("");
-  const containerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+      if (containerRef.current?.contains(event.target as Node) === false) {
         setIsExpanded(false);
       }
     };
@@ -40,16 +37,40 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
     }
   }, [isExpanded]);
 
-  const handleToggle = (e: React.MouseEvent) => {
-    if (!isExpanded) {
+  const submit = useCallback(() => {
+    if (!email) {
+      return;
+    }
+    onSubmit?.(email);
+    setIsExpanded(false);
+    setEmail("");
+  }, [email, onSubmit]);
+
+  const handleToggle = useCallback(
+    (e: React.MouseEvent) => {
+      if (isExpanded) {
+        submit();
+        return;
+      }
       e.stopPropagation();
       setIsExpanded(true);
-    } else if (email) {
-      onSubmit?.(email);
-      setIsExpanded(false);
-      setEmail("");
-    }
-  };
+    },
+    [isExpanded, submit]
+  );
+
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
+    []
+  );
+
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter") {
+        submit();
+      }
+    },
+    [submit]
+  );
 
   const springConfig = {
     damping: 18,
@@ -75,7 +96,7 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
           transition={springConfig}
         >
           <AnimatePresence mode="popLayout">
-            {isExpanded && (
+            {isExpanded ? (
               <motion.div
                 animate={{ opacity: 1, x: 0 }}
                 className="flex flex-1 items-center px-4"
@@ -87,21 +108,15 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
                 <motion.input
                   className="w-full bg-transparent font-semibold text-[#18181B] text-xl placeholder-[#A1A1AA] outline-none transition-colors dark:text-[#fefefe] dark:placeholder-[#B2B2B2]"
                   layout
-                  onChange={(e) => setEmail(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && email) {
-                      onSubmit?.(email);
-                      setIsExpanded(false);
-                      setEmail("");
-                    }
-                  }}
+                  onChange={handleChange}
+                  onKeyDown={handleKeyDown}
                   placeholder={placeholder}
                   ref={inputRef}
                   type="email"
                   value={email}
                 />
               </motion.div>
-            )}
+            ) : null}
           </AnimatePresence>
 
           <motion.button
@@ -115,7 +130,7 @@ export const MorphingButton: React.FC<MorphingButtonProps> = ({
             transition={springConfig}
           >
             <AnimatePresence initial={false} mode="popLayout">
-              {!isExpanded && (
+              {isExpanded ? null : (
                 <motion.span
                   animate={{ filter: "blur(0px)", opacity: 1, scale: 1 }}
                   className="origin-right"
